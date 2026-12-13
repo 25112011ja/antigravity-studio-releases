@@ -3,7 +3,7 @@ mod common;
 
 fn main() {
     common::launch_app(
-        "Antigravity Video Studio",
+        "Video Studio",
         "https://video-stars-bot.mamkincase-worker.workers.dev/app?platform=desktop",
     );
 }

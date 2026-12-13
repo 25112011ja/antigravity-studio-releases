@@ -3,7 +3,7 @@ mod common;
 
 fn main() {
     common::launch_app(
-        "Qwen Uncensored · Antigravity",
+        "AmazonErgo",
         "https://uncensored-models-bot.mamkincase-worker.workers.dev/app?platform=desktop",
     );
 }
