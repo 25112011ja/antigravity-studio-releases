@@ -1,0 +1,23 @@
+[package]
+name = "antigravity-studio-desktop"
+version = "1.0.0"
+edition = "2021"
+
+[[bin]]
+name = "AntigravityVideoStudio"
+path = "src/video.rs"
+
+[[bin]]
+name = "QwenUncensoredStudio"
+path = "src/qwen.rs"
+
+[dependencies]
+tao = "0.30"
+wry = "0.47"
+open = "5"
+
+[profile.release]
+opt-level = "z"
+lto = true
+strip = true
+codegen-units = 1

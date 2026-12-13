@@ -1,0 +1,27 @@
+name: Build Windows Native Executables
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Build Windows native .exe apps
+        run: cargo build --release
+      - name: Rename Windows binaries
+        shell: bash
+        run: |
+          cp target/release/AntigravityVideoStudio.exe AntigravityVideoStudio-Windows.exe
+          cp target/release/QwenUncensoredStudio.exe QwenUncensoredStudio-Windows.exe
+      - name: Upload Windows .exe to v1.0.0 release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload v1.0.0 AntigravityVideoStudio-Windows.exe QwenUncensoredStudio-Windows.exe --clobber
